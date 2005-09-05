@@ -228,15 +228,15 @@ FILE *tmpfile(void)
 
 char *tmpnam(char *s)
 {
-	thread_num threadid;
+	pid_t threadid;
 	static char buffer[L_tmpnam];
 	char temp[L_tmpnam];
 	int i = 0;
 
-	threadid = (thread_num){ 0, 0 };//who_am_i();
+	threadid = 0;//who_am_i();
 	for (i = 0; i < TMP_MAX; i++)
 	{
-		sprintf(temp, "tmp%.3i%.10i", i, threadid.pid);
+		sprintf(temp, "tmp%.3i%.10i", i, threadid);
 	}
 	if (i == TMP_MAX)
 	{
